@@ -1,178 +1,193 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme {
+  --color-ink: #120d16;
+  --color-surface: #1b1421;
+  --color-line: #342840;
+  --color-plum: #53405e;
   --color-accent: #dd704f;
-  --color-primary: #53405e;
-  --color-secondary: #90314f;
+  --color-wine: #90314f;
   --color-tertiary: #5b8090;
-  --color-quaternary: #f6d0a1;
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-  --swiper-pagination-color: var(--color-quaternary);
+  --color-sand: #f6d0a1;
+  --color-cream: #f4eef6;
+  --color-muted: #ab9fb3;
 }
 
-/*@media (prefers-color-scheme: dark) {*/
-/*  :root {*/
-/*    --foreground-rgb: 255, 255, 255;*/
-/*    --background-start-rgb: 0, 0, 0;*/
-/*    --background-end-rgb: 0, 0, 0;*/
-/*  }*/
-/*}*/
-html{
-  scroll-behavior:smooth
+@utility shell {
+  @apply mx-auto w-full max-w-6xl px-6;
 }
 
-.text-primary {
-  @apply text-slate-900;
-}
-.text-secondary {
-  @apply text-slate-500;
-}
-.text-secondary-dark {
-  @apply text-slate-300;
-}
-.color-accent {
-  color: var(--color-accent);
-}
-.color-primary {
-  color: var(--color-primary);
-}
-.color-secondary {
-  color: var(--color-secondary);
-}
-.color-tertiary {
-  color: var(--color-tertiary);
-}
-.color-quaternary {
-  color: var(--color-quaternary);
-}
-.border-accent {
-  border-color: var(--color-accent);
-}
-.bg-accent {
-  background-color: var(--color-accent);
-}
-.bg-primary {
-  background-color: var(--color-primary);
-}
-.bg-secondary {
-  background-color: var(--color-secondary);
-}
-.bg-tertiary {
-  background-color: var(--color-tertiary);
-}
-.bg-quaternary {
-  background-color: var(--color-quaternary);
-}
-.bg-glass {
-  background-color: rgba(255,255,255,0.6);
+@layer base {
+  :root {
+    color-scheme: dark;
+    --chain-strength: 100%;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --chain-strength: 55%;
+    --color-ink: #fbf8f6;
+    --color-surface: #ffffff;
+    --color-line: #e4dae3;
+    --color-plum: #ecdfe9;
+    --color-accent: #b04a29;
+    --color-wine: #90314f;
+    --color-tertiary: #44697a;
+    --color-sand: #7d3720;
+    --color-cream: #221729;
+    --color-muted: #685a70;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-cream antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sand;
+  }
 }
 
-.nav-link {
-  @apply px-1 py-2 mx-3 cursor-pointer inline-block relative text-slate-500 hover:text-orange-500;
-}
-.nav-link.active {
-  @apply text-orange-500;
+@layer components {
+  .glow {
+    @apply pointer-events-none absolute inset-0;
+    background:
+      radial-gradient(40rem 30rem at 80% 20%, rgb(144 49 79 / 0.35), transparent 70%),
+      radial-gradient(35rem 25rem at 10% 10%, rgb(91 128 144 / 0.2), transparent 70%);
+  }
+
+  .grid-floor {
+    @apply pointer-events-none absolute inset-0;
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(60% 60% at 70% 40%, black, transparent);
+    opacity: 0.6;
+  }
+
+  .shimmer {
+    background: linear-gradient(100deg, var(--color-accent) 35%, var(--color-sand) 50%, var(--color-accent) 65%) 0 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
 }
 
-.mt-negative {
-  margin-top: -4rem;
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -66% 0; }
 }
 
-.hot {
-  fill: var(--color-accent);
-}
-.cold {
-  fill: var(--color-tertiary);
+/* Architecture diagrams */
+.iso-march {
+  animation: iso-march 0.9s linear infinite;
 }
 
-.table thead th {
-  @apply color-quaternary text-left text-sm font-thin whitespace-nowrap
-}
-.table tr:nth-child(even) {
-  @apply bg-slate-100
-}
-.table :is(td,th) {
-  @apply py-4 px-4 text-primary
-}
-.table :is(td,th):first-of-type {
-  @apply rounded-tl-lg rounded-bl-lg
-}
-.table :is(td,th):last-of-type {
-  @apply rounded-tr-lg rounded-br-lg
+.iso-float {
+  animation: iso-float 3.6s ease-in-out infinite;
 }
 
-.block {
-  @apply container mx-auto px-8 lg:px-24
-}
-.heading-2 {
-  @apply text-xl lg:text-2xl font-bold color-secondary relative  after:content-[''] after:absolute after:w-16 after:h-1 after:-bottom-1 after:left-0
-}
-.heading-2:after {
-  @apply bg-secondary
+.iso-pulse {
+  animation: iso-pulse 2.4s ease-out infinite;
 }
 
-.button-accent {
-  @apply px-8 py-2 bg-accent text-slate-100  uppercase rounded-full shadow-lg 
-}
-.button-accent:disabled {
-  @apply bg-slate-400
-}
-.button-accent:hover:not(:disabled) {
-  @apply text-white shadow-xl
+.iso-sign {
+  animation: iso-sign 4s ease-in-out infinite both;
 }
 
-.social-link {
-  @apply text-base text-secondary-dark hover:text-white
+.iso-drop {
+  animation: iso-drop 2.2s ease-in infinite;
 }
 
-.card-pattern {
-  border-top: 8px solid #587c8b;
+.iso-dial {
+  animation: iso-turn 5s ease-in-out infinite;
 }
-.card-pattern .description {
-  opacity: 0;
-  background-color: #415c68;
-  background: linear-gradient(180deg, #587c8b 0, #415c68 30%);
-  transition: 300ms;
+
+.iso-lid {
+  animation: iso-lid 2.2s ease-in-out infinite;
 }
-.card-pattern:hover .description {
+
+.iso-look {
+  animation: iso-look 3s ease-in-out infinite;
+}
+
+.iso-route,
+.iso-part,
+.iso-lift {
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.iso-part:is(:hover, :focus-visible) .iso-lift {
+  transform: translateY(-8px);
+}
+
+.iso-map:has(.iso-part:is(:hover, :focus-visible)) :is(.iso-route, .iso-part) {
+  opacity: 0.25;
+}
+
+.iso-map:has(.iso-part:is(:hover, :focus-visible)) .iso-part:is(:hover, :focus-visible),
+.iso-map:has([data-part="guards"]:is(:hover, :focus-visible)) .iso-route.guards,
+.iso-map:has([data-part="watchers"]:is(:hover, :focus-visible)) .iso-route.watchers,
+.iso-map:has([data-part="rsn"]:is(:hover, :focus-visible)) .iso-route.rsn,
+.iso-map:has([data-part="rewards"]:is(:hover, :focus-visible)) .iso-route.rewards,
+.iso-map:has([data-part="funds"]:is(:hover, :focus-visible)) .iso-route.funds,
+.iso-map:has([data-part="cold"]:is(:hover, :focus-visible)) .iso-route.cold {
   opacity: 1;
 }
 
-.cube {
-  width: 70px;
-  height: 80px;
-  overflow: hidden;
-  
+@keyframes iso-march {
+  to { stroke-dashoffset: -14; }
 }
-.face {
-  transform-origin: 0 0;
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+@keyframes iso-float {
+  50% { transform: translateY(-6px); }
 }
-.front {
-  background: #587c8b;
-  -ms-transform: rotate(-30deg) skewX(-30deg) translate(130px, 172px) scaleY(0.864);
-  -webkit-transform: rotate(-30deg) skewX(-30deg) translate(130px, 172px) scaleY(0.864);
-  transform: rotate(-30deg) skewX(-30deg) translate(130px, 172px) scaleY(0.864) ;
+
+@keyframes iso-pulse {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(1.25); opacity: 0; }
 }
-.top {
-  background: #5b8090;
-  -ms-transform: rotate(210deg) skew(-30deg) translate(-200px, -60px) scaleY(0.864);
-  -webkit-transform: rotate(210deg) skew(-30deg) translate(-200px, -60px) scaleY(0.864);
-  transform:  rotate(210deg) skew(-30deg) translate(-200px, -60px) scaleY(0.864) ;
+
+@keyframes iso-sign {
+  0%, 10% { transform: scale(0); }
+  20%, 80% { transform: scale(1); }
+  90%, 100% { transform: scale(0); }
 }
-.side {
-  background: #45626e;
-  -ms-transform: rotate(90deg) skewX(-30deg) scaleY(0.864) translate(68px, -131px);
-  -webkit-transform: rotate(90deg) skewX(-30deg) scaleY(0.864) translate(68px, -131px);
-  transform: rotate(90deg) skewX(-30deg) scaleY(0.864) translate(68px, -131px);
+
+@keyframes iso-drop {
+  from { transform: translateY(-60px); opacity: 0; }
+  30% { opacity: 1; }
+  70%, 100% { transform: translateY(0); }
+}
+
+@keyframes iso-turn {
+  40%, 60% { transform: rotate(180deg); }
+}
+
+@keyframes iso-lid {
+  35%, 65% { transform: translateY(-12px); }
+}
+
+@keyframes iso-look {
+  30% { transform: translateX(-4px); }
+  70% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .shimmer,
+  [class*="iso-"] {
+    animation: none !important;
+  }
 }
